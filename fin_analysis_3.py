@@ -7,9 +7,8 @@ from dateutil.relativedelta import relativedelta
 # This program takes a download from a banking account and analyses the contents for monthly expenses
 
 # Suppress tkinter root window
-#root = tk.Tk()
-#root.withdraw()
-
+# root = tk.Tk()
+# root.withdraw()
 
 
 # This function searches the downloaded banking file for data
@@ -30,6 +29,7 @@ def find_data(search, start_date, end_date):
     return number_withdrawals, total_amount, lines
 
 
+# This function adds text to the summary Tk window
 def add_text(lbl1):
     label = tk.Label(root, text=lbl1, anchor='w')
     label.pack(fill='x', padx=10, pady=0)
@@ -39,7 +39,7 @@ def add_text(lbl1):
 # Suppress tkinter root window
 root = tk.Tk()
 root.title("Summary")
-#root.withdraw()
+# root.withdraw()
 # Open tkinter file dialog
 filepath = filedialog.askopenfilename(
     title="Select a CSV File",
@@ -83,7 +83,7 @@ today = datetime.now()
 start_date = today - relativedelta(months=months)  # Start date = today - # months
 end_date = today
 
-file.write(title + "\n") # Add title to window and file
+file.write(title + "\n")  # Add title to window and file
 add_text(title)
 
 s = start_date.strftime("%m/%d/%Y")
