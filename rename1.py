@@ -1,14 +1,10 @@
 import os
 
-
 def rename_files(directory, delimiter):
     """
     Renames all files in the given directory by removing everything
     up to and including the first occurrence of the delimiter.
-
-    Parameters:
-        directory (str): Path to the target directory
-        delimiter (str): Character to split on (default: "-")
+    If the resulting filename already exists, a number is appended.
     """
     for filename in os.listdir(directory):
         old_path = os.path.join(directory, filename)
@@ -19,17 +15,25 @@ def rename_files(directory, delimiter):
 
         # Only rename if delimiter exists
         if delimiter in filename:
-            # Keep everything after the first delimiter
-            new_name = filename.split(delimiter, 1)[1]
+            base_name = filename.split(delimiter, 1)[1]
+            new_name = base_name
             new_path = os.path.join(directory, new_name)
 
-            # Avoid overwriting existing files
+            # If file exists, append numbers: file.txt → file (1).txt → file (2).txt
             if os.path.exists(new_path):
-                print(f"Skipping {filename} -> {new_name} (already exists)")
-                continue
+                name, ext = os.path.splitext(base_name)
+                counter = 1
+                while True:
+                    new_name = f"{name} ({counter}){ext}"
+                    new_path = os.path.join(directory, new_name)
+                    if not os.path.exists(new_path):
+                        break
+                    counter += 1
 
             print(f"Renaming: {filename} -> {new_name}")
             os.rename(old_path, new_path)
+
+
 
 
 # Example usage:
