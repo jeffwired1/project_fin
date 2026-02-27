@@ -55,6 +55,7 @@ with open(filepath, newline='') as csvfile:
     data_list = list(reader)
 
 file = open("accout.txt", "w")  # Open output file
+file1 = open("accsum.txt", "w")  # Open output file
 
 num_rows = len(data_list)  # Get number of rows in data file
 
@@ -84,11 +85,13 @@ start_date = today - relativedelta(months=months)  # Start date = today - # mont
 end_date = today
 
 file.write(title + "\n")  # Add title to window and file
+file1.write(title + "\n")  # Add title to summary file
 add_text(title)
 
 s = start_date.strftime("%m/%d/%Y")
 e = end_date.strftime("%m/%d/%Y")
 file.write(f"Start Date: {s}, End Date: {e}" + "\n")
+file1.write(f"Start Date: {s}, End Date: {e}" + "\n\n")
 add_text(f"Start Date: {s}, End Date: {e}" + "\n")
 
 reader = csv.DictReader(section2)
@@ -106,6 +109,10 @@ for row in reader:
                f"    Number of Transactions: {withdrawals}\n"
                f"    {int(months)}-Month Total: ${total_formatted}\n"
                f"    {int(months)}-Month Average: ${average_formatted}" + "\n")
+    file1.write(f"{name} Summary:\n"
+               f"    Number of Transactions: {withdrawals}\n"
+               f"    {int(months)}-Month Total: ${total_formatted}\n"
+               f"    {int(months)}-Month Average: ${average_formatted}" + "\n\n")
     add_text(f"{name} Summary: "
                f"    Number of Transactions: {withdrawals}, "
                f"    {int(months)}-Month Total: ${total_formatted}, "
