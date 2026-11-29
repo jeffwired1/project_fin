@@ -9,7 +9,7 @@ PAGE_ID = 13612   # <-- replace with your numeric page ID
 WP_USER = "jeff_wired@yahoo.com"
 WP_APP_PASS = "wq8W 7R6L vP8s FGk0 YVVw weM8"
 TARGET_CSS_ID = "header2"   # <-- the CSS ID of the heading you want to update
-NEW_HEADING_TEXT = "New Header version 6"
+NEW_HEADING_TEXT = "A place for the Webmaster to test new features"
 # -----------------------------
 
 auth = (WP_USER, WP_APP_PASS)
@@ -62,5 +62,5 @@ update = requests.post(
     json=payload
 )
 
-print("\nWORDPRESS RESPONSE:\n")
-print(update.json())
+# print("\nWORDPRESS RESPONSE:\n")
+# print(update.json())
