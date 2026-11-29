@@ -42,15 +42,15 @@ def draw_header(canvas, doc):
     # Draw header graphic
     canvas.drawImage(
         HEADER_IMAGE,
-        x=36,
-        y=620,
-        width=540,
+        x=29,
+        y=680,
+        width=539,
         height=140,
         preserveAspectRatio=True
     )
 
     # Month / Year overlay
-    canvas.setFillColor(colors.white)
+    canvas.setFillColor(colors.black)
     canvas.setFont("Helvetica-Bold", 22)
 
     canvas.drawCentredString(
