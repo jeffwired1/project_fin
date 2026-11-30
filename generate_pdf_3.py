@@ -11,6 +11,7 @@ from reportlab.platypus import (
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.enums import TA_LEFT
 
 # =====================================================
 # SETTINGS
@@ -19,7 +20,7 @@ from reportlab.lib.enums import TA_CENTER
 INPUT_FILE = "flyer_data_2026_12.json"
 OUTPUT_FILE = "December_2026_Flyer.pdf"
 
-MONTH_TEXT = "December 2026"
+MONTH_TEXT = "December 2026 Class Schedule"
 
 HEADER_IMAGE = "header.jpg"
 
@@ -38,11 +39,11 @@ def draw_header(canvas, doc):
 
     canvas.drawImage(
         HEADER_IMAGE,
-        x=36,
-        y=650,
-        width=540,
-        height=120,
-        preserveAspectRatio=True
+        x=30,
+        y=700,
+        width=530,
+        height=130,
+        preserveAspectRatio=False
     )
 
 # =====================================================
@@ -53,14 +54,18 @@ pdf = SimpleDocTemplate(
     OUTPUT_FILE,
     leftMargin=36,
     rightMargin=36,
-    topMargin=130,      # reduced from 170
+    topMargin=40,      # reduced from 170
     bottomMargin=36
 )
 
 styles = getSampleStyleSheet()
 
 title_style = styles["Title"]
-title_style.alignment = TA_CENTER
+title_style.fontName = "Times-Bold"
+title_style.alignment = TA_LEFT
+title_style.leftIndent = 110
+title_style.fontSize = 32     # title size
+title_style.leading = 32      # line height
 
 month_style = styles["Heading2"]
 month_style.alignment = TA_CENTER
@@ -79,12 +84,14 @@ elements = []
 
 elements.append(
     Paragraph(
-        "PC CLUB CLASS SCHEDULE",
+        "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The PC Club<br/>"
+        "Classes and Announcements",
         title_style
     )
 )
 
-elements.append(Spacer(1, 4))
+# This sets the gap between title and table
+elements.append(Spacer(1, 44))
 
 elements.append(
     Paragraph(
