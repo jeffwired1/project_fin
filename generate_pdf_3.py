@@ -17,7 +17,8 @@ from reportlab.lib.enums import TA_LEFT
 # SETTINGS
 # =====================================================
 
-INPUT_FILE = "flyer_data_2026_12.json"
+# INPUT_FILE = "flyer_data_2026_12.json"
+INPUT_FILE = "flyer_data.json"
 OUTPUT_FILE = "December_2026_Flyer.pdf"
 
 MONTH_TEXT = "December 2026 Class Schedule"
@@ -91,7 +92,7 @@ elements.append(
 )
 
 # This sets the gap between title and table
-elements.append(Spacer(1, 44))
+elements.append(Spacer(1, 20))
 
 elements.append(
     Paragraph(
@@ -100,7 +101,7 @@ elements.append(
     )
 )
 
-elements.append(Spacer(1, 10))
+elements.append(Spacer(1, 1))
 
 # =====================================================
 # TABLE DATA

@@ -103,7 +103,8 @@ for row in flyer_rows:
 # SAVE FOR PDF GENERATOR
 # ==========================================
 
-output_file = f"flyer_data_{YEAR}_{MONTH:02d}.json"
+# output_file = f"flyer_data_{YEAR}_{MONTH:02d}.json"
+output_file = f"flyer_data.json"
 
 with open(output_file, "w", encoding="utf-8") as f:
     json.dump(flyer_rows, f, indent=2)
